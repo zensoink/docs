@@ -21,12 +21,15 @@ test('wrangler.jsonc configures Cloudflare Workers Static Assets with strict, le
 
 	// Strip single-line comments for JSON parsing
 	const jsonClean = content.replace(/\/\/.*$/gm, '');
-	/** @type {{ name: string; assets?: { directory: string; not_found_handling: string }; routes?: { pattern: string; zone_name: string }[] }} */
+	/** @type {{ name: string; main?: string; assets?: { directory: string; binding?: string; not_found_handling: string; run_worker_first?: boolean | string[] }; routes?: { pattern: string; zone_name: string }[] }} */
 	const config = JSON.parse(jsonClean);
 
 	assert.equal(config.name, 'zenso-docs');
+	assert.equal(config.main, 'src/worker.ts');
 	assert.equal(config.assets?.directory, './dist');
+	assert.equal(config.assets?.binding, 'ASSETS');
 	assert.equal(config.assets?.not_found_handling, '404-page');
+	assert.equal(config.assets?.run_worker_first, true);
 
 	const routes = config.routes || [];
 	const patterns = routes.map((r) => r.pattern);
