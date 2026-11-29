@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, SITE_URL } from './lib/constants.ts';
+
 interface AssetsBinding {
 	fetch: (request: Request | string) => Promise<Response>;
 }
@@ -6,8 +8,10 @@ interface Env {
 	ASSETS: AssetsBinding;
 }
 
-const CANONICAL_HOST = 'zenso.ink';
-const DEFAULT_DOCS_PATH = '/en/docs/';
+const CANONICAL_URL = new URL(SITE_URL);
+const CANONICAL_HOST = CANONICAL_URL.hostname;
+const WWW_HOST = `www.${CANONICAL_HOST}`;
+const DEFAULT_DOCS_PATH = `/${DEFAULT_LOCALE}/docs/`;
 const FILE_EXTENSION_RE = /\.[a-zA-Z0-9]+$/;
 
 /** Returns true when a pathname should be canonicalized with a trailing slash. */
@@ -21,7 +25,7 @@ export function shouldAddTrailingSlash(pathname: string): boolean {
 
 /** Resolves the canonical URL if a redirect is required, or null to serve the asset. */
 function resolveCanonicalRedirect(url: URL): string | null {
-	const isWww = url.hostname === `www.${CANONICAL_HOST}`;
+	const isWww = url.hostname === WWW_HOST;
 	const normalizedPath = url.pathname.endsWith('/index.html')
 		? url.pathname.slice(0, -'index.html'.length)
 		: url.pathname;
