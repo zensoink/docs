@@ -21,6 +21,7 @@ const EXPECTED_SLUGS = [
 
 	// Devices
 	'docs/devices/device-schedule',
+	'docs/devices/firmware-updates',
 
 	// Official Plugins (Separated Subtree)
 	'docs/plugins/overview',

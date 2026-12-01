@@ -186,6 +186,7 @@ export default defineConfig({
 					},
 					items: [
 						createSidebarItem('docs/devices/device-schedule', enDict.devices.device_schedule.title, plDict.devices.device_schedule.title, jaDict.devices.device_schedule.title),
+						createSidebarItem('docs/devices/firmware-updates', enDict.devices.firmware_updates.title, plDict.devices.firmware_updates.title, jaDict.devices.firmware_updates.title),
 					],
 				},
 				{
